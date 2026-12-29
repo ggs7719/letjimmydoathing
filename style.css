@@ -30,3 +30,44 @@ footer a{color:#dfe6ff;display:block;padding:.15rem 0}
 @media(max-width:899px){.hud{gap:.4rem;padding:.5rem .7rem}.logo{font-size:1.15rem}nav{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:.2rem;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap;font-size:.88rem}.hud .btn{padding:.4rem .8rem;font-size:.9rem}.hero{padding:1.4rem .8rem}.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.cta-bar .btn{display:block}}
 .pixel{font-family:ui-monospace,monospace;letter-spacing:.08em}
 .note{background:#1b2560;border-left:6px solid #ffc93c;padding:.8rem 1rem}
+/* === 2026-12-30 九點修正 === */
+.swap .t-en{display:none}
+.swap:hover .t-zh,.nav-link.active .t-zh{display:none}
+.swap:hover .t-en,.nav-link.active .t-en{display:inline}
+.nav-link.active{color:#ffc93c;font-weight:900;border-bottom:3px solid #ffc93c}
+.pixel-art{margin:.8rem auto;text-align:center}
+.pixel-art svg{width:min(340px,82vw);height:auto;image-rendering:pixelated;filter:drop-shadow(5px 5px 0 #000)}
+.hero .pixel-art svg,.cat-hero .pixel-art svg{width:min(380px,86vw)}
+.card{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-5px);border-color:#ffc93c;box-shadow:7px 9px 0 #000,0 0 14px rgba(255,201,60,.55)}
+.card-icon{font-size:2rem;line-height:1.2;margin:.3rem 0;filter:drop-shadow(2px 2px 0 #000)}
+.scope{border:2px solid #39448f;padding:.55rem .7rem;margin:.5rem 0;background:#0e1542}
+.scope p{margin:.2rem 0}
+.scope-label{display:inline-block;font-weight:900;font-size:.82rem;padding:.02rem .5rem;border-radius:3px;background:#4da3ff;color:#08102e}
+.scope-addon{border-top:3px dashed #ffc93c;background:#241a3d}
+.scope-addon .scope-label{background:#ffc93c;color:#1a1400}
+.service-card .price{margin:.6rem 0 .4rem}
+.btn{transition:transform .08s ease,box-shadow .08s ease}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
+.badge.hot{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.xp-bar{height:16px;border:3px solid #fff2c4;background:#0b1030;max-width:420px;margin:1rem auto .3rem;box-shadow:4px 4px 0 #000;overflow:hidden}
+.xp-bar span{display:block;height:100%;width:70%;background:repeating-linear-gradient(90deg,#3ecf6f 0 14px,#2aa856 14px 18px);animation:xpFill 2.2s ease-out}
+@keyframes xpFill{from{width:0}to{width:70%}}
+.xp-label{color:#3ecf6f;font-size:.85rem}
+.hk-line{color:#ffc93c;font-weight:900}
+.floaty{position:fixed;z-index:5;pointer-events:none;font-size:1.3rem;animation:floatUp linear infinite;opacity:.85}
+@keyframes floatUp{from{transform:translateY(105vh) rotate(0)}to{transform:translateY(-8vh) rotate(340deg)}}
+.twinkle{position:fixed;z-index:5;pointer-events:none;color:#fff;animation:tw 1.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.25)}}
+#loading-overlay{position:fixed;inset:0;z-index:999;background:#070b24;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1rem}
+#loading-overlay.show{display:flex}
+#loading-overlay .load-text{font-family:ui-monospace,monospace;font-size:clamp(1.3rem,5vw,2.2rem);color:#ffc93c;letter-spacing:.12em;text-shadow:3px 3px 0 #000}
+#loading-overlay .load-track{width:min(520px,86vw);height:54px;border-bottom:4px solid #ffc93c;position:relative;overflow:hidden}
+#loading-overlay .warrior{position:absolute;bottom:2px;left:0;width:46px;animation:runAcross .7s linear forwards}
+#loading-overlay .warrior svg{width:100%;height:auto;image-rendering:pixelated}
+@keyframes runAcross{from{left:-8%}to{left:96%}}
+#loading-overlay .load-bar{width:min(420px,80vw);height:18px;border:3px solid #fff2c4;background:#0b1030;box-shadow:4px 4px 0 #000;overflow:hidden}
+#loading-overlay .load-bar span{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#ffc93c 0 14px,#ff9f1c 14px 18px);animation:loadFill .7s linear forwards}
+@keyframes loadFill{from{width:0}to{width:100%}}
+@media(prefers-reduced-motion:reduce){.card,.btn{transition:none}.badge.hot,.xp-bar span,.floaty,.twinkle,#loading-overlay .warrior,#loading-overlay .load-bar span{animation:none}.floaty,.twinkle{display:none}}
