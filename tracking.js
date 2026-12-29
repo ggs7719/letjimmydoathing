@@ -4,7 +4,7 @@
      或直接把下方 GA_MEASUREMENT_ID 改成 Jimmy 提供的 GA4 評估 ID，即自動載入 gtag 彙總跨裝置數據。 */
 (function () {
   'use strict';
-  var GA_MEASUREMENT_ID = window.GA_MEASUREMENT_ID || '';
+  var GA_MEASUREMENT_ID = window.GA_MEASUREMENT_ID || 'G-TV9L1WCZLS';
   var KEY = 'letjimmydoathing:stats';
 
   function load() {
