@@ -26,7 +26,7 @@
     'page-shop':['coin','p-fall',12],'page-heart':['heart','p-rise',12],
     'page-solo':['crown','p-twinkle',8],'page-creator':['bulb','p-twinkle',10],
     'page-biz':['stamp','p-stamp',5],'page-pricing':['coin','p-twinkle',12],
-    'page-faq':['q','p-rise',9],'page-contact':['mail','p-fly',6]
+    'page-faq':['q','p-rise',9],'page-cases':['star','p-twinkle',12],'page-contact':['mail','p-fly',6]
   };
   if(!reduced){
     var cfg=null;

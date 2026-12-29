@@ -189,3 +189,18 @@ footer{background:#080c26;color:var(--ink-soft)}
 .p-stamp{animation:stampIn 3.4s ease-in-out infinite}
 .p-fly{animation:flyIn linear infinite}
 @media(prefers-reduced-motion:reduce){.ico,.particle{animation:none!important}.particle{display:none}}
+
+/* === 圖片遊戲動態效果（每張圖） === */
+.art{position:relative;overflow:visible}
+.art img{transition:transform .45s cubic-bezier(.2,1.6,.4,1),box-shadow .45s ease,filter .45s ease;animation:img-breathe 5s ease-in-out infinite;will-change:transform}
+.art::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 62%);background-size:250% 100%;background-position:120% 0;animation:img-shine 6s ease-in-out infinite}
+.art:hover img{transform:scale(1.045) rotate(-1.2deg) translateY(-4px);box-shadow:0 0 0 3px #ffc93c,0 14px 34px rgba(255,201,60,.35);filter:saturate(1.15) brightness(1.06)}
+@keyframes img-breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.012)}}
+@keyframes img-shine{0%,55%{background-position:120% 0}85%,100%{background-position:-60% 0}}
+/* 主推任務獨立區 */
+.featured-zone{border:3px solid #ffc93c;border-radius:18px;padding:20px 18px 8px;margin:28px 0;background:linear-gradient(180deg,rgba(255,201,60,.14),rgba(255,201,60,.04));box-shadow:0 0 24px rgba(255,201,60,.25)}
+.featured-zone>h2{color:#ffc93c}
+/* 案例分享 */
+.case-card{border:2px dashed rgba(255,201,60,.55)}
+.case-tag{display:inline-block;background:#ffc93c;color:#1a1f4d;font-weight:700;border-radius:999px;padding:2px 12px;font-size:.85em;margin-bottom:8px}
+@media(prefers-reduced-motion:reduce){.art img,.art::after{animation:none!important;transition:none}.art:hover img{transform:none}}
