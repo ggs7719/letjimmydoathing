@@ -204,3 +204,6 @@ footer{background:#080c26;color:var(--ink-soft)}
 .case-card{border:2px dashed rgba(255,201,60,.55)}
 .case-tag{display:inline-block;background:#ffc93c;color:#1a1f4d;font-weight:700;border-radius:999px;padding:2px 12px;font-size:.85em;margin-bottom:8px}
 @media(prefers-reduced-motion:reduce){.art img,.art::after{animation:none!important;transition:none}.art:hover img{transform:none}}
+footer .social-links a{display:flex;align-items:center;gap:.55rem;min-height:44px;padding:.35rem 0;font-weight:600}
+footer .social-links .ico{flex:0 0 auto}
+footer .social-note{font-size:.85rem;opacity:.85;margin-top:.4rem}
