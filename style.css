@@ -126,3 +126,66 @@ footer a:hover{color:var(--red-dark)}
  .floaty,.twinkle{display:none}
  html{scroll-behavior:auto}
 }
+
+/* === RPG 像素遊戲 UI 風改版（深藍夜空，柔和舒適） === */
+:root{--paper:#10173f;--paper2:#1a2257;--ink:#eef1ff;--ink-soft:#c6cff5;--red:#ff5470;--red-dark:#ff7a90;--gold:#ffc93c;--gold-soft:#3a3260;--line:#39448f;--shadow:0 6px 18px rgba(0,0,0,.35)}
+body{background:#0b1030;background-image:radial-gradient(circle at 15% 0,rgba(77,163,255,.16),transparent 36%),radial-gradient(circle at 85% 6%,rgba(255,84,112,.12),transparent 34%)}
+.hud{background:rgba(13,20,64,.97);border-bottom:4px solid var(--gold)}
+.logo{color:#fff}.logo span{color:var(--gold)}
+nav a{color:#dfe6ff}nav a:hover{color:var(--gold)}
+.nav-link.active{color:var(--gold);border-bottom:3px solid var(--gold)}
+.btn{background:var(--gold);color:#1a1400;border-color:#fff2c4;box-shadow:4px 4px 0 #000}
+.btn:hover{background:#ffd75e}
+.btn.alt{background:#1b2560;color:#fff;border-color:#4da3ff}
+.hero,.cat-hero{background:linear-gradient(180deg,#141c52,#0e143c);border-color:var(--gold)}
+.hero .sub{color:var(--gold)}
+.card,.faq details{background:#161e52}
+.scope{background:#10173f}.scope-addon{background:#1d2450}
+.scope-label{background:#24306e;color:#dfe6ff}.scope-addon .scope-label{background:#4a3d14;color:#ffe9a8}
+.badge{background:#24306e;color:#ffe9a8;border-color:var(--gold)}
+.badge.hot{background:var(--red);color:#fff}
+.price{color:var(--gold)}
+.note{background:#1d2450}
+footer{background:#080c26;color:var(--ink-soft)}
+.cta-bar{background:rgba(13,20,64,.97);border-top:4px solid var(--gold)}
+.art img{border-color:#39448f;outline-color:#0b1030}
+.poster-art img{width:min(640px,92vw)}
+#loading-overlay{background:#0b1030}
+#loading-overlay .load-text{color:#fff}
+#loading-overlay .load-bar{background:#141c52}
+/* SVG 圖示與動畫 */
+.ico{display:inline-block;vertical-align:-.18em;width:1.15em;height:1.15em}
+.card-icon .ico{width:2rem;height:2rem}
+@keyframes icoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes icoSpin{to{transform:rotate(360deg)}}
+@keyframes icoSwing{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes icoBounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}60%{transform:translateY(1px)}}
+@keyframes icoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@keyframes icoRise{0%,100%{transform:translateY(2px)}50%{transform:translateY(-5px)}}
+@keyframes icoTwinkle{0%,100%{opacity:.55;transform:scale(.85) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}
+@keyframes icoGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(255,224,102,0))}50%{filter:drop-shadow(0 0 7px rgba(255,224,102,.95))}}
+.a-float{animation:icoFloat 2.6s ease-in-out infinite}
+.a-spin{animation:icoSpin 3.2s linear infinite}
+.a-spin-slow{animation:icoSpin 7s linear infinite}
+.a-swing{animation:icoSwing 2.2s ease-in-out infinite;transform-origin:50% 85%}
+.a-bounce{animation:icoBounce 1.8s ease-in-out infinite}
+.a-pulse{animation:icoPulse 1.6s ease-in-out infinite}
+.a-rise{animation:icoRise 1.7s ease-in-out infinite}
+.a-twinkle{animation:icoTwinkle 1.9s ease-in-out infinite}
+.a-bob{animation:icoFloat 2s ease-in-out infinite}
+.a-glow{animation:icoGlow 2s ease-in-out infinite}
+.card:hover .ico{animation-duration:.8s}
+/* 每頁專屬背景動態粒子 */
+.particle{position:fixed;z-index:5;pointer-events:none;will-change:transform,opacity}
+.particle svg{display:block}
+@keyframes fallDown{from{transform:translateY(-6vh) rotate(0);opacity:0}12%{opacity:.9}to{transform:translateY(106vh) rotate(320deg);opacity:.15}}
+@keyframes riseUp{from{transform:translateY(106vh);opacity:0}15%{opacity:.95}to{transform:translateY(-8vh);opacity:.1}}
+@keyframes twinkleStar{0%,100%{opacity:.12;transform:scale(.65)}50%{opacity:.95;transform:scale(1.2)}}
+@keyframes stampIn{0%{transform:scale(2.4) rotate(-14deg);opacity:0}55%{transform:scale(1) rotate(-8deg);opacity:.95}75%{transform:scale(1.12) rotate(-8deg)}100%{transform:scale(1) rotate(-8deg);opacity:.9}}
+@keyframes flyIn{from{transform:translate(-12vw,10vh) rotate(-16deg);opacity:0}20%{opacity:1}to{transform:translate(112vw,-14vh) rotate(10deg);opacity:.2}}
+.p-fall{animation:fallDown linear infinite}
+.p-rise{animation:riseUp linear infinite}
+.p-twinkle{animation:twinkleStar ease-in-out infinite}
+.p-stamp{animation:stampIn 3.4s ease-in-out infinite}
+.p-fly{animation:flyIn linear infinite}
+@media(prefers-reduced-motion:reduce){.ico,.particle{animation:none!important}.particle{display:none}}
