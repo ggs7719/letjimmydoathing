@@ -207,3 +207,28 @@ footer{background:#080c26;color:var(--ink-soft)}
 footer .social-links a{display:flex;align-items:center;gap:.55rem;min-height:44px;padding:.35rem 0;font-weight:600}
 footer .social-links .ico{flex:0 0 auto}
 footer .social-note{font-size:.85rem;opacity:.85;margin-top:.4rem}
+
+/* === 主推任務寫實配圖（左圖、傾斜、浮動搖擺） === */
+.featured-layout{display:grid;grid-template-columns:minmax(240px,42%) 1fr;gap:1.6rem;align-items:center;padding:.4rem .2rem 1rem}
+.featured-layout .grid{margin:0}
+.featured-photo{margin:0;justify-self:center;width:min(420px,92%)}
+.featured-photo img{width:100%;border-radius:14px;border:6px solid #fff;box-shadow:0 16px 34px rgba(0,0,0,.45);transform:rotate(var(--tilt,-3deg));animation:photo-sway 5.5s ease-in-out infinite;transition:transform .45s cubic-bezier(.2,1.6,.4,1),box-shadow .45s ease;will-change:transform}
+.featured-photo:hover img{animation-play-state:paused;transform:rotate(0deg) scale(1.04) translateY(-4px);box-shadow:0 0 0 3px #ffc93c,0 20px 40px rgba(255,201,60,.35)}
+@keyframes photo-sway{0%,100%{transform:rotate(var(--tilt,-3deg)) translateY(0)}50%{transform:rotate(calc(var(--tilt,-3deg) + 1.6deg)) translateY(-8px)}}
+@media(max-width:899px){.featured-layout{grid-template-columns:1fr;gap:1.1rem}.featured-photo{width:min(420px,92vw)}}
+/* === 案例分享 blog === */
+.tag-nav{display:flex;flex-wrap:wrap;gap:.55rem;margin:1.4rem 0}
+.tag-btn{min-height:44px;padding:.45rem 1rem;border-radius:999px;border:2px solid #4da3ff;background:#1b2560;color:#fff;font-weight:700;font-size:.95rem;cursor:pointer;transition:transform .15s ease,background .15s ease}
+.tag-btn:hover{transform:translateY(-2px)}
+.tag-btn.active{background:#ffc93c;border-color:#fff2c4;color:#1a1400}
+.blog-list{display:grid;gap:1.6rem;margin:1rem 0 2rem}
+.blog-post{display:grid;grid-template-columns:minmax(240px,40%) 1fr;gap:1.5rem;align-items:center;background:#161e52;border:2px dashed rgba(255,201,60,.55);border-radius:18px;padding:1.2rem;box-shadow:var(--shadow)}
+.blog-photo{margin:0}
+.blog-photo img{width:100%;border-radius:12px;border:4px solid #fff;box-shadow:0 12px 26px rgba(0,0,0,.4);transition:transform .4s ease,box-shadow .4s ease}
+.blog-post:hover .blog-photo img{transform:scale(1.03) rotate(-1deg);box-shadow:0 0 0 3px #ffc93c,0 16px 32px rgba(255,201,60,.3)}
+.blog-meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-size:.92rem;color:var(--ink-soft)}
+.blog-meta .case-tag{margin:0}
+.blog-tag{font-weight:900;color:#ffc93c}
+.blog-body h3{margin:.3rem 0 .6rem;font-size:1.35rem}
+@media(max-width:899px){.blog-post{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.featured-photo img,.blog-photo img,.tag-btn{animation:none!important;transition:none}.featured-photo:hover img,.blog-post:hover .blog-photo img{transform:rotate(var(--tilt,0deg))}}
