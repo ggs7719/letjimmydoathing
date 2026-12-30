@@ -1,6 +1,6 @@
 // 吉米の萬事屋 service worker：圖片 cache-first 快取、HTML network-first 不卡舊版
 // 更新圖片/網站後把 VERSION 往上加，舊快取會自動清除
-var VERSION='wanshi-v1';
+var VERSION='wanshi-v2';
 var IMG_CACHE=VERSION+'-img';
 var PAGE_CACHE=VERSION+'-page';
 var PRECACHE=['assets/hero-poster.jpg',
@@ -44,14 +44,9 @@ self.addEventListener('fetch',function(e){
     }).catch(function(){return caches.match(req);}));
     return;
   }
-  // CSS/JS 等：stale-while-revalidate
-  e.respondWith(caches.open(PAGE_CACHE).then(function(cache){
-    return cache.match(req).then(function(hit){
-      var net=fetch(req).then(function(res){
-        if(res&&res.ok)cache.put(req,res.clone());
-        return res;
-      }).catch(function(){return hit;});
-      return hit||net;
-    });
-  }));
+  // CSS/JS 等：network-first（避免舊版 script/style 卡住功能），離線才用快取
+  e.respondWith(fetch(req).then(function(res){
+    if(res&&res.ok){var copy=res.clone();caches.open(PAGE_CACHE).then(function(c){c.put(req,copy);});}
+    return res;
+  }).catch(function(){return caches.match(req);}));
 });

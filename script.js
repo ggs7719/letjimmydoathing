@@ -93,10 +93,10 @@
   hideLoading();
   // 圖片快取 service worker（HTML network-first，不卡舊版）
   if('serviceWorker' in navigator){
-    var me=document.querySelector('script[src$="script.js"]');
+    var me=document.querySelector('script[src*="script.js"]');
     var base=me?new URL(me.getAttribute('src'),location.href):new URL('script.js',location.href);
     window.addEventListener('load',function(){
-      navigator.serviceWorker.register(new URL('sw.js',base).href).catch(function(){});
+      navigator.serviceWorker.register(new URL('sw.js?v=20261230b',base).href).catch(function(){});
     });
   }
 })();

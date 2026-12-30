@@ -355,3 +355,16 @@ footer .cols{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
  .featured-layout .service-card .btn{justify-self:center}
  .hero .btn,.cat-hero .btn{font-size:.95rem;padding:.65rem .85rem}
 }
+
+/* === 任務卡頭列收緊：圖示＋級別徽章＋主推標籤同一列（2026-12-30） === */
+.card-head{display:flex;align-items:center;gap:.5rem;flex-wrap:nowrap;width:100%}
+.card-head .card-icon{order:-1;margin:0;line-height:1;flex:0 0 auto}
+.card-head .card-icon .ico{width:1.6rem;height:1.6rem;display:block}
+.card-head .badge{margin:0;white-space:nowrap;flex:0 0 auto}
+.featured-layout .card-head{gap:.55rem}
+.featured-layout .card-head .card-icon .ico{width:2rem;height:2rem}
+@media(max-width:899px){
+ .card-head{justify-content:center;gap:.45rem}
+ .card-head .badge{font-size:.8rem;padding:.08rem .55rem}
+ .featured-layout .card-head .card-icon .ico{width:1.8rem;height:1.8rem}
+}
