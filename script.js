@@ -67,4 +67,18 @@
     e.preventDefault();overlay.classList.add('show');
     setTimeout(function(){location.href=url.href;},reduced?60:700);
   });
+  // 回上一頁（bfcache 還原）時隱藏 loading，避免卡在讀取畫面
+  function hideLoading(){overlay.classList.remove('show');}
+  window.addEventListener('pageshow',function(e){hideLoading();});
+  window.addEventListener('popstate',hideLoading);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)hideLoading();});
+  hideLoading();
+  // 圖片快取 service worker（HTML network-first，不卡舊版）
+  if('serviceWorker' in navigator){
+    var me=document.querySelector('script[src$="script.js"]');
+    var base=me?new URL(me.getAttribute('src'),location.href):new URL('script.js',location.href);
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register(new URL('sw.js',base).href).catch(function(){});
+    });
+  }
 })();

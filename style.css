@@ -232,3 +232,29 @@ footer .social-note{font-size:.85rem;opacity:.85;margin-top:.4rem}
 .blog-body h3{margin:.3rem 0 .6rem;font-size:1.35rem}
 @media(max-width:899px){.blog-post{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.featured-photo img,.blog-photo img,.tag-btn{animation:none!important;transition:none}.featured-photo:hover img,.blog-post:hover .blog-photo img{transform:rotate(var(--tilt,0deg))}}
+
+/* === 主推任務展開排版：照片60%／內容40%、同高切齊（2026-12-30） === */
+.featured-layout{grid-template-columns:6fr 4fr;align-items:stretch;gap:2.2rem;padding:.6rem .4rem 1.4rem}
+.featured-layout>*{min-width:0}
+.featured-photo{width:100%;height:100%;display:flex;align-items:stretch;justify-self:stretch}
+.featured-photo img{width:100%;height:100%;max-width:100%;object-fit:cover;aspect-ratio:4/3}
+.featured-layout .grid{grid-template-columns:1fr;height:100%}
+.featured-layout .service-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:1rem;height:100%;padding:1.7rem 1.6rem;overflow:hidden}
+.featured-layout .service-card h3{font-size:1.65rem;line-height:1.35;margin:.2rem 0}
+.featured-layout .scope{width:100%;padding:1.05rem 1.15rem;margin:0;line-height:1.75}
+.featured-layout .scope p{margin:.45rem 0 0;font-size:1.05rem}
+.featured-layout .price{margin:0;font-size:1.8rem}
+.featured-layout .btn{align-self:flex-start}
+@media(max-width:899px){
+ .featured-layout{grid-template-columns:1fr;gap:1.3rem}
+ .featured-photo{height:auto}
+ .featured-photo img{height:auto}
+ .featured-layout .grid,.featured-layout .service-card{height:auto}
+ .featured-layout .service-card{padding:1.35rem 1.2rem;gap:.85rem}
+}
+/* 案例標籤：中文預設、hover 英文（寬度不跳動） */
+.tag-btn{display:inline-grid;place-items:center}
+.tag-btn .tag-zh,.tag-btn .tag-en{grid-area:1/1;white-space:nowrap}
+.tag-btn .tag-en{visibility:hidden}
+.tag-btn:hover .tag-zh,.tag-btn:focus-visible .tag-zh{visibility:hidden}
+.tag-btn:hover .tag-en,.tag-btn:focus-visible .tag-en{visibility:visible}
