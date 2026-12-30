@@ -5,6 +5,24 @@
     var href=new URL(a.getAttribute('href')||'',location.href).pathname.replace(/index\.html$/,'');
     if(href===path)a.classList.add('active');
   });
+  // 手機版折疊選單（漢堡按鈕）
+  var hud=document.querySelector('.hud'),navToggle=document.querySelector('.nav-toggle');
+  function closeNav(){
+    if(!hud||!navToggle)return;
+    hud.classList.remove('nav-open');
+    navToggle.setAttribute('aria-expanded','false');
+    navToggle.setAttribute('aria-label','開啟選單');
+  }
+  if(hud&&navToggle){
+    navToggle.addEventListener('click',function(){
+      var open=hud.classList.toggle('nav-open');
+      navToggle.setAttribute('aria-expanded',open?'true':'false');
+      navToggle.setAttribute('aria-label',open?'關閉選單':'開啟選單');
+    });
+    hud.querySelectorAll('#site-nav a').forEach(function(a){a.addEventListener('click',closeNav);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')closeNav();});
+    window.addEventListener('resize',function(){if(window.innerWidth>899)closeNav();});
+  }
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function S(inner){return '<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true">'+inner+'</svg>';}
   var SH={

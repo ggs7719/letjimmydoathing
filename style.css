@@ -258,3 +258,100 @@ footer .social-note{font-size:.85rem;opacity:.85;margin-top:.4rem}
 .tag-btn .tag-en{visibility:hidden}
 .tag-btn:hover .tag-zh,.tag-btn:focus-visible .tag-zh{visibility:hidden}
 .tag-btn:hover .tag-en,.tag-btn:focus-visible .tag-en{visibility:visible}
+
+/* === 手機版修正＋全站跑版檢查（2026-12-30） === */
+/* 全站防溢出 */
+html,body{overflow-x:clip}
+body{overflow-wrap:break-word}
+img,svg{max-width:100%}
+.wrap,.hero,.cat-hero,.card,.blog-post,.blog-body,.featured-zone,footer .cols{min-width:0}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.steps{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+footer .cols{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.btn{max-width:100%;text-align:center;white-space:normal}
+.art{width:fit-content;max-width:100%}
+.blog-post{grid-template-columns:minmax(0,40%) minmax(0,1fr)}
+.blog-body .price{font-size:1.15rem;line-height:1.55}
+.faq summary{padding:.35rem 0}
+.nav-toggle{display:none}
+/* 案例標籤：選中（點擊後）顯示英文，金色標示；桌面 hover 英文保留 */
+.tag-btn.active .tag-zh{visibility:hidden}
+.tag-btn.active .tag-en{visibility:visible}
+@media(hover:none){
+ .tag-btn:hover .tag-zh{visibility:visible}
+ .tag-btn:hover .tag-en{visibility:hidden}
+ .tag-btn.active:hover .tag-zh{visibility:hidden}
+ .tag-btn.active:hover .tag-en{visibility:visible}
+}
+/* 桌面版：頂欄 logo／CTA 同列、選單第二列置中，不再鬆散兩列 */
+@media(min-width:900px){
+ .hud{display:grid;grid-template-columns:1fr auto;grid-template-areas:"logo cta" "nav nav";row-gap:.3rem}
+ .logo{grid-area:logo;justify-self:start}
+ .hud>.btn{grid-area:cta;justify-self:end}
+ .hud nav{grid-area:nav;justify-content:center}
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .steps{grid-template-columns:repeat(4,1fr)}
+}
+/* 手機版 */
+@media(max-width:899px){
+ /* 1. 所有大、小標題置中（內文維持左對齊） */
+ h1,h2,h3,.card h3,.blog-body h3{text-align:center}
+ h2{border-left:none;padding-left:0}
+ h2::after{content:"";display:block;width:56px;height:4px;border-radius:999px;background:var(--gold);margin:.45rem auto 0}
+ .card-icon{text-align:center}
+ .card .price{text-align:center}
+ footer{text-align:center}
+ footer strong{display:block;text-align:center}
+ footer .social-links a{justify-content:center}
+ /* 2. 分頁選單折疊（漢堡） */
+ .hud{flex-wrap:wrap;align-items:center}
+ .logo{flex:1 1 auto;min-width:0}
+ .hud>.btn{order:2}
+ .nav-toggle{order:3;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:48px;height:48px;padding:0;background:#1b2560;border:2px solid var(--gold);border-radius:12px;cursor:pointer}
+ .nav-toggle span{display:block;width:22px;height:3px;border-radius:999px;background:var(--gold);transition:transform .2s ease,opacity .2s ease}
+ .hud.nav-open .nav-toggle span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+ .hud.nav-open .nav-toggle span:nth-child(2){opacity:0}
+ .hud.nav-open .nav-toggle span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+ .hud nav{display:none;order:4;width:100%;max-height:calc(100dvh - 130px);overflow-y:auto;padding:.4rem 0 .2rem}
+ .hud.nav-open nav{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+ .hud nav a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:.45rem .3rem;text-align:center;background:#161e52;border:2px solid var(--line);border-radius:12px;white-space:normal}
+ .hud nav a.active{color:var(--gold);border-color:var(--gold);background:rgba(255,201,60,.14)}
+ .hud nav .swap:hover .t-zh{display:inline}
+ .hud nav .swap:hover .t-en{display:none}
+ .hud nav .nav-link.active .t-zh{display:none}
+ .hud nav .nav-link.active .t-en{display:inline}
+ /* 3. 主推任務不超出框框 */
+ .featured-zone{padding:18px 12px 14px;overflow:hidden}
+ .featured-layout{grid-template-columns:minmax(0,1fr);gap:1.15rem;padding:0}
+ .featured-photo{width:94%;height:auto;margin:0 auto}
+ .featured-photo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transform:rotate(calc(var(--tilt,-3deg)*.45));animation:photo-sway-mobile 5.5s ease-in-out infinite}
+ .featured-photo:hover img{transform:rotate(calc(var(--tilt,-3deg)*.45)) scale(1.01)}
+ .featured-layout .grid{width:100%;min-width:0}
+ .featured-layout .service-card{align-items:center;width:100%;min-width:0;padding:1.25rem 1rem}
+ .featured-layout .scope{align-self:stretch;width:100%}
+ .featured-layout .price{text-align:center}
+ .featured-layout .btn{align-self:center}
+ /* 案例標籤三欄均分、置中 */
+ .tag-nav{justify-content:center}
+ .tag-btn{flex:1 1 29%;padding:.45rem .3rem;font-size:.92rem}
+ .blog-post{grid-template-columns:minmax(0,1fr);padding:1rem;gap:1rem}
+ .blog-meta{justify-content:center;text-align:center}
+ .blog-body .btn{display:flex;width:100%}
+ /* 其他手機配置 */
+ .card{padding:1.05rem 1rem}
+ .hero .btn,.cat-hero .btn{margin:.25rem .15rem}
+ .cta-bar .btn{font-size:.98rem;padding:.65rem .5rem}
+ .note{text-align:left}
+ footer .cols{gap:1.1rem}
+}
+@keyframes photo-sway-mobile{0%,100%{transform:rotate(calc(var(--tilt,-3deg)*.45)) translateY(0)}50%{transform:rotate(calc(var(--tilt,-3deg)*.45 + .8deg)) translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){.nav-toggle span{transition:none}.featured-photo img{animation:none!important}}
+/* 主推卡徽章並排（不再上下堆疊） */
+.featured-layout .service-card{display:grid;grid-template-columns:auto auto;justify-content:start;align-content:space-between;column-gap:.5rem}
+.featured-layout .service-card>*{grid-column:1/-1;min-width:0}
+.featured-layout .service-card>.badge{grid-column:auto;margin:0}
+@media(max-width:899px){
+ .featured-layout .service-card{justify-content:center}
+ .featured-layout .service-card .btn{justify-self:center}
+ .hero .btn,.cat-hero .btn{font-size:.95rem;padding:.65rem .85rem}
+}
